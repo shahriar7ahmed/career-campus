@@ -14,7 +14,193 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      jobs: {
+        Row: {
+          company: string
+          created_at: string
+          description: string | null
+          experience_level: string | null
+          id: string
+          is_remote: boolean | null
+          job_type: string | null
+          location: string | null
+          required_skills: string[] | null
+          title: string
+        }
+        Insert: {
+          company: string
+          created_at?: string
+          description?: string | null
+          experience_level?: string | null
+          id?: string
+          is_remote?: boolean | null
+          job_type?: string | null
+          location?: string | null
+          required_skills?: string[] | null
+          title: string
+        }
+        Update: {
+          company?: string
+          created_at?: string
+          description?: string | null
+          experience_level?: string | null
+          id?: string
+          is_remote?: boolean | null
+          job_type?: string | null
+          location?: string | null
+          required_skills?: string[] | null
+          title?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          cv_text: string | null
+          education_level: string | null
+          email: string
+          experience_level: string | null
+          full_name: string
+          id: string
+          preferred_track: string | null
+          projects_experience: string | null
+          skills: string[] | null
+          target_roles: string[] | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          cv_text?: string | null
+          education_level?: string | null
+          email: string
+          experience_level?: string | null
+          full_name: string
+          id?: string
+          preferred_track?: string | null
+          projects_experience?: string | null
+          skills?: string[] | null
+          target_roles?: string[] | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          cv_text?: string | null
+          education_level?: string | null
+          email?: string
+          experience_level?: string | null
+          full_name?: string
+          id?: string
+          preferred_track?: string | null
+          projects_experience?: string | null
+          skills?: string[] | null
+          target_roles?: string[] | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      resources: {
+        Row: {
+          cost_type: string | null
+          created_at: string
+          description: string | null
+          duration_hours: number | null
+          id: string
+          level: string | null
+          platform: string | null
+          related_skills: string[] | null
+          title: string
+          url: string | null
+        }
+        Insert: {
+          cost_type?: string | null
+          created_at?: string
+          description?: string | null
+          duration_hours?: number | null
+          id?: string
+          level?: string | null
+          platform?: string | null
+          related_skills?: string[] | null
+          title: string
+          url?: string | null
+        }
+        Update: {
+          cost_type?: string | null
+          created_at?: string
+          description?: string | null
+          duration_hours?: number | null
+          id?: string
+          level?: string | null
+          platform?: string | null
+          related_skills?: string[] | null
+          title?: string
+          url?: string | null
+        }
+        Relationships: []
+      }
+      saved_jobs: {
+        Row: {
+          created_at: string
+          id: string
+          job_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          job_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          job_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "saved_jobs_job_id_fkey"
+            columns: ["job_id"]
+            isOneToOne: false
+            referencedRelation: "jobs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      saved_resources: {
+        Row: {
+          created_at: string
+          id: string
+          progress: number | null
+          resource_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          progress?: number | null
+          resource_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          progress?: number | null
+          resource_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "saved_resources_resource_id_fkey"
+            columns: ["resource_id"]
+            isOneToOne: false
+            referencedRelation: "resources"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
